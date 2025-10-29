@@ -60,6 +60,7 @@ public struct GrindrButton: View {
   private var viewConfig = ViewConfiguration()
 
   struct ViewConfiguration {
+    /// The color of the button title text.
     var titleColor: Color = .black
     var backgroundColor: Color = .yellow
     var font: Font = .body
@@ -91,6 +92,30 @@ GrindrButton(title: "Tap Me", onAction: {})
 ```
 
 🎉 You get SwiftUI-style customizability **without** inflating your initializer.
+
+---
+
+## 📝 Documentation Comments
+
+The macro automatically preserves Doc-C comments from your `ViewConfiguration` properties and applies them to the generated setter methods. This means your API documentation is automatically included in Xcode's Quick Help!
+
+```swift
+struct ViewConfiguration {
+  /// The color of the button title text.
+  var titleColor: Color = .black
+}
+```
+
+The generated method will include your documentation:
+
+```swift
+/// The color of the button title text.
+func titleColor(_ newValue: Color) -> Self {
+  // ...
+}
+```
+
+This makes your custom views feel even more like native SwiftUI components, with full autocomplete documentation support.
 
 ---
 
