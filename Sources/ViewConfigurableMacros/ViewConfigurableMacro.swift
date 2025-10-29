@@ -88,8 +88,11 @@ public struct ViewConfigurableMacro: ExtensionMacro {
                     }
                 }
 
+                let documentationLines = try Self.getDocumentation(from: varDecl)
+                let documentation = documentationLines.isEmpty ? "" : documentationLines.joined(separator: "\n") + "\n"
+
                 return """
-                func \(varName)(_ newValue: \(type)) -> Self {
+                  \(documentation)func \(varName)(_ newValue: \(type)) -> Self {
                     var mutableSelf = self
                     mutableSelf.viewConfig.\(varName) = newValue
                     return mutableSelf
@@ -182,5 +185,27 @@ private extension ViewConfigurableMacro {
          */
 
         return nil
+    }
+
+    static func getDocumentation(from varDecl: VariableDeclSyntax) throws -> [String] {
+        guard varDecl.bindings.first?.pattern.is(IdentifierPatternSyntax.self) == true else {
+            return []
+        }
+
+        var documentation: [String] = []
+
+        for trivia in varDecl.leadingTrivia {
+            switch trivia {
+            case let .docLineComment(comment), let .docBlockComment(comment):
+                // Doc-C comments (/// or /** */) - collect these for the generated function
+                documentation.append(comment)
+            default:
+                // Skip everything else including regular comments (// or /* */)
+                // This allows internal notes without affecting API documentation
+                continue
+            }
+        }
+
+        return documentation
     }
 }
