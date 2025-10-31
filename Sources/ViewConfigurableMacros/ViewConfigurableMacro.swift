@@ -62,7 +62,7 @@ public struct ViewConfigurableMacro: ExtensionMacro {
         }
 
         // Now that we have the struct, and know that config exists, let's create a bunch of setter functions.
-        // Each setter funciton will take the variable name & type and turn it into a function.
+        // Each setter function will take the variable name & type and turn it into a function.
         // For example:
         /*
          struct ViewConfiguration {
@@ -103,7 +103,7 @@ public struct ViewConfigurableMacro: ExtensionMacro {
         let setterMethodsStr = setterMethods.joined(separator: "\n")
 
         // Let's create the actual extensions. `extension ViewConfigurableProtocol` could probably get removed as it doesn't have explicit functionality atm.
-        // However, it might be fun to work with this protocol to extend our functionality furter
+        // However, it might be fun to work with this protocol to extend our functionality further
         let syntax = try ExtensionDeclSyntax(
         """
         extension \(type): ViewConfigurableProtocol {}
@@ -179,7 +179,7 @@ private extension ViewConfigurableMacro {
         /*
          NOTE: If something is unexpectedly not showing up, it is likely not being caught in the above cases. This is to be expected (there are a LOT of ways to declare variables)
 
-         To debug, paste the following `throw` line below this comment to understand the structure of your variable. Once you understand the structure, you can write a similar `if let` like we have above. If you are really stuck, ask in #ios-dev
+         To debug, paste the following `throw` line below this comment to understand the structure of your variable. Once you understand the structure, you can write a similar `if let` like we have above.
 
          throw MacroError(varDecl.debugDescription)
          */
